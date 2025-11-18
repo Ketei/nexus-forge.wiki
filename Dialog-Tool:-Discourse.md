@@ -1,18 +1,18 @@
-### I. Introduction to Discourse
+# I. Introduction to Discourse
 
-#### 1.1 Purpose: Dynamic and Context-Aware Dialogue
+## 1.1 Purpose: Dynamic and Context-Aware Dialogue
 
 The **Discourse** tool (Singleton: `NexusForge.Discourse`, Class: `DialogParser`) is the dedicated component within Nexus Forge for creating, organizing, and managing all your game's dialogue and conversational flow.
 
 The primary purpose of Discourse is to produce conversations that are as **dynamic and context-aware as possible**. By leveraging built-in logic nodes, you can design a single dialogue path that automatically adapts to the game state—for instance, changing a single line of text if a player has completed a specific quest, without needing to duplicate or create entirely separate conversation files.
 
-#### 1.2 Design Philosophy
+## 1.2 Design Philosophy
 
 * **Efficiency:**: Discourse features tools to make creating and editing conversations easy.
 * **Clarity:**: The tool has icon and color identifiers to try and make its use as straightforward as possible.
 * **Flexibility:** Discourse will only output simple data types through its signals; This decoupled approach ensures that you have complete freedom to design your GUI, use any Godot nodes, and handle any performance constraints without being locked into a rigid scene or UI template.
 
-#### 1.3 Storage and Convenience
+## 1.3 Storage and Convenience
 
 Every conversation created using the Discourse tool is stored as an individual **Resource (.tres)** file of class `EditorDiscourseDialog`.
 
@@ -21,13 +21,13 @@ Every conversation created using the Discourse tool is stored as an individual *
 
 ---
 
-### II. The GraphEdit Interface
+# II. The GraphEdit Interface
 
 The Discourse tool is centered around a custom editor interface, divided into three main areas designed to maximize efficiency in dialogue creation, organization, and localization.
 
-#### 2.1 Side Panels (Files and Nodes)
+## 2.1 Side Panels (Files and Nodes)
 
-##### A. Top-Left: Conversations (File Management)
+### A. Top-Left: Conversations (File Management)
 
 This panel manages all open conversation files:
 
@@ -35,7 +35,7 @@ This panel manages all open conversation files:
 * **Tooltip:** Hovering over a file name reveals the full path to the open resource (`.tres`).
 * **Switching:** Single-clicking a file name instantly switches the main editor window to that conversation.
 
-##### B. Bottom-Left: Nodes (Organization and Navigation)
+### B. Bottom-Left: Nodes (Organization and Navigation)
 
 This panel provides a hierarchical view of all nodes within the current conversation:
 
@@ -47,11 +47,11 @@ This panel provides a hierarchical view of all nodes within the current conversa
 > When exporting not all editor nodes will included in the release build, so not all IDs will be available in the final game.
 
 
-#### 2.2 Main Window (GraphEdit and Menu Bar)
+## 2.2 Main Window (GraphEdit and Menu Bar)
 
 The central area is split between the GraphEdit canvas and the primary menu bar.
 
-##### A. Top Menu Bar (Control and Creation)
+### A. Top Menu Bar (Control and Creation)
 
 * **Discourse Dropdown:** Contains file management and utility actions:
     * Create New, Save Current, Open Dialog, Close Current Dialog.
@@ -62,21 +62,21 @@ The central area is split between the GraphEdit canvas and the primary menu bar.
 * **Quick Buttons:** Includes dedicated buttons for **Save Dialog** and **Open Dialog**.
 * **GraphEdit Buttons:** Several standard GraphEdit controls are placed here to keep the canvas clutter-free.
 
-##### B. Localization Controls (Top Right)
+### B. Localization Controls (Top Right)
 
 * **Current Localization Dropdown:** Allows you to quickly switch the language being *displayed* in all localizable nodes on the GraphEdit. This lets you work on translations without leaving the graph view.
 * **Localization Window Button:** Toggles the editor to the specialized **Localization Window** for bulk editing and detailed translation work.
 
-#### 2.3 The Localization Window
+## 2.3 The Localization Window
 
 This specialized interface is designed for efficient localization and phrase management, replacing the GraphEdit view temporarily.
 
-##### A. Locales and Node Selection (Left Panels)
+### A. Locales and Node Selection (Left Panels)
 
 * **Top-Left (Locales):** Lists all active locales for the conversation. Double-clicking a locale switches the **Localization Window** view to that language. The currently active language is displayed below (e.g., "Current locale: United States of America's English").
 * **Bottom-Left (Localizable Nodes):** Lists every node in the conversation that contains localizable text. Double-clicking a node here loads it into the central editor panel for translation in the currently selected locale.
 
-##### B. The Localization Editor (Center)
+### B. The Localization Editor (Center)
 
 The layout of the center area changes based on the node type being edited:
 
@@ -85,7 +85,7 @@ The layout of the center area changes based on the node type being edited:
 | **Text** | Displays the **Original Text** (in the default language) above, and the editable field for the **Selected Language Text** below. |
 | **Options** | A three-column table showing the Choice Index, the **Default Language Text**, and the editable field for the **Selected Language Text**. |
 
-##### C. Format Phrase Section (Right)
+### C. Format Phrase Section (Right)
 
 This panel is where global, reusable format keys are defined, accessible in dialogue via the `{&KEY}` syntax.
 
@@ -99,7 +99,7 @@ This panel is where global, reusable format keys are defined, accessible in dial
     * **Advanced Use:** Case text can utilize **other format keys** (e.g., `{$player/name} level {$player/level}`), allowing sophisticated, nested string substitution and context passing.
 4.  **Returning:** Use the **"<" symbol** button (top right of the Localization Window) to return to the main GraphEdit view.
 
-#### 2.4 The GraphEdit Canvas
+## 2.4 The GraphEdit Canvas
 
 The canvas uses standard GraphEdit functionality with several key workflow enhancements:
 
@@ -117,7 +117,8 @@ The canvas uses standard GraphEdit functionality with several key workflow enhan
 
 ---
 
-### III. Core Dialogue and Setup Nodes
+# III. Discourse Nodes
+## 3.1. Core Dialogue and Setup Nodes
 
 These nodes are the fundamental building blocks for text display, player choice, and conversation setup.
 
@@ -128,7 +129,7 @@ These nodes are the fundamental building blocks for text display, player choice,
 | **Choices** | Presents multiple selection options to the user. | **Spinbox:** Sets the number of choices (1, 2, 3...). | **Flow Input:** From previous node.<br><br>**Settings Inputs:** One input per choice to connect an `Option Setting` node. | **Multiple Outputs:** One flow output for each defined choice. |
 | **End** | Visual marker for a branch conclusion. | *None* | **Flow Input:** From previous node. | *None* (Purely visual). |
 
-### IV. Settings Nodes (Display & Choice Logic)
+## 3.2. Settings Nodes (Display & Choice Logic)
 
 These nodes configure the parameters for Dialogue and Choice nodes.
 
@@ -138,7 +139,7 @@ These nodes configure the parameters for Dialogue and Choice nodes.
 | **Character Setting** | Provides character display info for the connected `Dialog` node. | **Display Name:** String to show in UI.<br>**Portrait ID:** String ID for the image. | *None* | User is responsible for parsing and using this data via the `dialog_reached` signal. |
 | **Option Setting** | Defines runtime conditions (logic) for a single choice in a `Choices` node. | *None* | **Show (Bool):** Is the choice included in the output?<br>**Unlocked (Bool):** Is the choice selectable?<br>**Locked Hint (String):** Text to show if locked. | **Crucial Logic:** Connect logic nodes (e.g., `Variable`, `Comparation`) here to make choices dynamic based on game state. |
 
-### V. Logic and Flow Control Nodes
+## 3.3. Logic and Flow Control Nodes
 
 These nodes allow you to direct the flow of conversation based on data, handle organization, and execute runtime events.
 
@@ -154,11 +155,11 @@ These nodes allow you to direct the flow of conversation based on data, handle o
 
 ---
 
-### VI. Data and Utility Nodes
+## 3.4. Data and Utility Nodes
 
 These nodes are used primarily to access, modify, generate, and condition the data that feeds the logic and text generation in the conversation graph.
 
-#### A. Data Access and Generation
+### A. Data Access and Generation
 
 | Node Name | Purpose | Configuration & Settings | Outputs & Functionality |
 | :--- | :--- | :--- | :--- |
@@ -167,7 +168,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 | **Random Value** | Generates a random value based on configurable ranges or probability. | **Type Icon:** Toggle type on the output port.<br>**Settings:**<br>• *Float/Int:* Min and Max ranges.<br>• *Bool:* "True probability" percentage. | **Single Data Output:** Returns a random value of the selected type. |
 | **Localized Text** | Provides translatable string data for other nodes. | **Localization:** Automatically detected and included in the Localization Window. | **Single String Output:** Supplies localized string text to inputs that accept string data (e.g., a **Dialog Node** input). |
 
-#### B. Conditional and Comparison Nodes
+### B. Conditional and Comparison Nodes
 
 | Node Name | Purpose | Inputs (Ports) | Outputs & Logic |
 | :--- | :--- | :--- | :--- |
@@ -175,7 +176,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 | **Comparation** | Compares two data inputs to return a boolean result. | **Input A:** First value.<br>**Input B:** Second value. | **Configuration:** Click the operator icon between inputs to change logic (`==`, `>`, `<`, etc.).<br>**Single Boolean Output:** Result of the comparison. |
 | **Type Guard** | Ensures data integrity by verifying input type and providing a fallback. | **Data Input:** The value to check. | **Fallback Field:** If input data fails the type check, the value defined here (Text/Spinbox/Checkbox) is used instead.<br>**Single Data Output:** Safe, type-assured data. |
 
-#### C. Event and Method Nodes
+## 3.5. Event and Method Nodes
 
 | Node Name | Purpose | Configuration & Settings | Inputs & Outputs |
 | :--- | :--- | :--- | :--- |
@@ -184,7 +185,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 | **Call Method (Return)** | Calls a method and retrieves its return value as data. | **Select Method:** Choose from methods in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) that return a value. | **Inputs:** Auto-spawns ports matching method arguments.<br>**Output:** Single data port matching the method's return type (or `Any`). |
 | **Event Data** | Executes events/logic within the data graph (independent of flow). | **Execution Order:**<br>1. Set Variable<br>2. Call Method<br>3. Emit Signal | **Inputs:** One event input. Connecting a data source to the *top-most* input enables the output.<br>**Output:** Passes through the data from the top input. |
 
-#### D. Utility Nodes (Visual and Resource Management)
+## 3.6. Utility Nodes (Visual and Resource Management)
 
 | Node Name | Purpose | Configuration | Functionality |
 | :--- | :--- | :--- | :--- |
@@ -193,13 +194,13 @@ These nodes are used primarily to access, modify, generate, and condition the da
 | **Frame** | A visual group container for organizing nodes. | **Title:** Double-click top-center to edit.<br>**Controls:** Buttons to change tint or delete the frame. | **Grouping:** Moving the frame moves all contained nodes. Resizes automatically to fit contents. |
 ---
 
-### VII. Advanced String Formatting and Localization
+# IV. Advanced String Formatting and Localization
 
 Discourse provides a powerful, multi-layered formatting system that allows dialogue text to be highly dynamic, context-aware, and fully localized.
 
 The formatting syntax is processed in **Dialog Nodes**, **Choices Nodes**, and the **Phrase Section** of the Localization Window.
 
-#### 7.1 Formatting Syntax Overview
+## 4.1 Formatting Syntax Overview
 
 All dynamic formatting is contained within curly braces `{}` and uses a special prefix to define the source of the data:
 
@@ -209,7 +210,7 @@ All dynamic formatting is contained within curly braces `{}` and uses a special 
 | **`{!...}`** | **Method Call** | Calls a function defined within the **DiscourseAPI**[<sup>[1]</sup>](#api-file-path) script and uses its return value. | Calculating damage, generating dynamic insults, or conditional pluralization. |
 | **`{&...}`** | **Phrase Key** | Substitutes text with a globally defined, localized **Format Phrase** (created in the Localization Window). | Reusing complex, localized phrases like greetings or farewells. |
 
-#### 7.2 Advanced Method Calls (`{! ...}`)
+## 4.2 Advanced Method Calls
 
 The method call syntax allows for powerful interaction with your game's underlying GDScript through the `DiscourseAPI` class.
 
@@ -227,11 +228,10 @@ The method call syntax allows for powerful interaction with your game's underlyi
 > [!WARNING]
 > While powerful, creating large stacks of nested method calls is **NOT recommended**. It significantly increases complexity, reduces readability, and makes debugging difficult.
 
-#### 7.3 Localization and Format Phrases (`{& ...}`)
-
+## 4.3 Localization and Format Phrases
 Format Phrases allow you to define complex, reusable strings once and refer to them throughout your dialogue using a key.
 
-* **Phrase Definition:** Defined in the **Format Phrase Section** of the Localization Window. The phrase itself can contain other formatting tags (`{$...}` or `{! ...}`).
+* **Phrase Definition:** Defined in the **Format Phrase Section** of the Localization Window. The phrase itself can contain other formatting tags (`{$...}` or `{!...}`).
     * *Example Key:* `GREETING` / *Default Text:* `"Hello {$player/name}"`
 
 > [!IMPORTANT]
@@ -242,7 +242,7 @@ Format Phrases allow you to define complex, reusable strings once and refer to t
 
 * **Argument Restriction:** The advanced argument passing syntax (using `|`) is **not available** within the Phrase Section's definition field. A phrase like `"Hello {!get_player_nickname|$player/name}"` will attempt to call a function literally named `get_player_nickname|$player/name()`.
 
-#### 7.4 Conditional Argument Formatting
+## 4.4 Conditional Argument Formatting
 
 This advanced feature, accessed via the pencil icon next to a phrase's definition in the Localization Window, allows for contextual string output based on data:
 
@@ -264,17 +264,17 @@ This advanced feature, accessed via the pencil icon next to a phrase's definitio
 
 ---
 
-### VIII. Release and Export
+# V. Release and Export
 
 Discourse utilizes an export plugin to ensure efficiency and performance in the final compiled project by separating the editor-specific data and integrating localization files seamlessly.
 
-#### 8.1 Stripping Editor Data
+## 5.1 Stripping Editor Data
 
 * **Class Substitution:** The editor-time conversation resource (`EditorDiscourseDialog` class) is processed via the `EditorDiscourseDialog.convert_for_release()` function.
 * **Release-Ready Resource:** This function returns a new resource of the class `ReleaseDiscourseDialog`.
 * **Data Exclusion:** The resulting release file **will only contain the logic and structure** needed to run the dialogue flow. All text data is **stripped** from this logic file.
 
-#### 8.2 PCK Integration and Localization Files
+## 5.2 PCK Integration and Localization Files
 
 * **File Generation:** The exporter creates serializable resources (`DiscourseDialogLocale` objects) containing all text and format phrases for the conversation.
 * **File Location:** These localization resources are saved by default to `res://localization/` (this path is configurable in **Project Settings -> NexusForge -> Localization Directory**).
@@ -282,11 +282,11 @@ Discourse utilizes an export plugin to ensure efficiency and performance in the 
 
 ---
 
-### IX. Usage in GDScript (API Hooks)
+# VI. Usage in GDScript (API Hooks)
 
 The Discourse tool is accessed programmatically via the **`NexusForge.Discourse`** singleton.
 
-#### 9.1 Signals
+## 6.1 Signals
 
 The singleton emits the following signals to inform your game logic about the conversation state:
 
@@ -298,7 +298,7 @@ The singleton emits the following signals to inform your game logic about the co
 | **`dialog_reached`** | `data: Dictionary` | Emitted when the flow reaches a **Dialog Node**. |
 | **`options_reached`**| `options: Array[Dictionary]`| Emitted when the flow reaches a **Choices Node**. |
 
-##### A. Data Structure for `dialog_reached`
+### A. Data Structure for `dialog_reached`
 
 The dictionary argument passed by `dialog_reached` contains all necessary data for display, based on connected setting nodes:
 
@@ -326,7 +326,7 @@ The dictionary argument passed by `dialog_reached` contains all necessary data f
 | `portrait_id` | An override for what portrait to display. | `String` |
 
 
-##### B. Data Structure and Progression for `options_reached`
+### B. Data Structure and Progression for `options_reached`
 
 The array argument passed by `options_reached` contains a list of available choices.
 
@@ -352,7 +352,7 @@ The array argument passed by `options_reached` contains a list of available choi
 > 2. Call **`NexusForge.Discourse.set_dialog_id(uuid)`**.
 > 3. Call **`NexusForge.Discourse.next_dialog()`** to proceed down that specific choice path.
 
-#### 9.2 Public Variables and Objects
+## 6.2 Public Variables and Objects
 
 | Name | Type | Purpose |
 | :--- | :--- | :--- |
@@ -360,7 +360,7 @@ The array argument passed by `options_reached` contains a list of available choi
 | **`language`** | `String` | The current language code (e.g., `"en"`) used for localization lookups. Changing this updates the localized text provided by subsequent signals. |
 | **`region`** | `String` | The current country code (e.g., `"US"`). Combined with `language`, this forms the full locale. Changing this updates the localized text provided by subsequent signals. |
 
-#### 9.3 Functions
+## 6.3 Functions
 
 | Function Signature | Purpose and Usage |
 | :--- | :--- |
@@ -368,13 +368,13 @@ The array argument passed by `options_reached` contains a list of available choi
 | **`set_dialog_id(id: String)`** | Manually sets the current position within the loaded conversation graph. The `id` can be a Node ID or a UUID. **Note:** If `load_dialog()` is called afterward, this ID will be overridden. |
 | **`next_dialog()`** | Advances the conversation flow one step. **Behavior:** If a dialog has not started, it emits `dialog_started`. If the flow hits an end node, it emits `dialog_finished`. If called after a dialog has finished (without a subsequent `set_dialog_id()`), the conversation will restart from the **Entry Node**. |
 
-#### 9.4 Advanced Configuration (Manual Script Edit)
+## 6.4 Advanced Configuration (Manual Script Edit)
 
 For advanced users, two constants can be modified in the parser base script (`addons/nexus_forge/resources/parser/discourse_parser_base.gd`) to adjust core behavior:
 
 1.  **`RANDOM_DEFAULT_WEIGHT`**: Defines the base integer weight used for all options in a **Random Select** node when no explicit weight is provided.
 2.  **`FLOAT_SNAP`**: Defaults to `0.01`. This value defines the snapping point (or cutoff) for floats generated by the **Random Value** node in float mode. (e.g., a snap of `0.01` cuts `1.25698` to `1.25`).
 
-#### X. Footnotes
+# VII. Footnotes
 <a name="api-file-path"></a>
 1. File located by default on `res://addons/nexus_forge/resources/parser/discourse_api.gd`.
