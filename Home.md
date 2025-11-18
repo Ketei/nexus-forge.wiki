@@ -7,7 +7,7 @@
 
 ---
 
-## ⚠️ Reserved Class Names
+## Reserved Class Names
 
 Nexus Forge registers several custom classes globally to ensure seamless integration with the Godot Inspector. Before importing the plugin, please ensure your project does not already use the following class names to avoid parsing conflicts:
 
