@@ -1,3 +1,14 @@
+# Quickstart
+
+* **Navigate Fast:** **Double-click** any item in the **Nodes Tree** (bottom-left) to instantly center the graph view on that node.
+* **Node IDs:** The name displayed on a node **is its ID**. Click the **Pencil Icon** next to the name to edit it.
+* **Localizable Nodes**: Nodes that can be localized have a button with an "a文". Pressing it will enable localization in that node. The only exception is the "Localized Text" node, which is always localized.
+* **Delocalizing Nodes**: To delocalize a node, switch to the localization mode, find your node and press the trash bin icon to delete the localization.
+* **Quick Spawn:** Drag a connection wire and **hold Ctrl** while releasing it in empty space to open the Quick Node menu.
+* **Locale Changes:** Use the **Localization Dropdown** (top-right) to change the text language displayed on the graph without leaving the editor.
+* **Localization Mode:** Click the **Localization Button** (button next to the locale dropdown) to switch views. Inside the window, you must **Double-click** a language to activate it and edit the node's localization. If no locale is chosen the Nodes/Phrases will be hidden/disabled.
+* **Debug:** Double-clicking an error in the **Issues Panel** will jump directly to the problematic node.
+
 # I. Introduction to Discourse
 
 ## 1.1 Purpose: Dynamic and Context-Aware Dialogue
