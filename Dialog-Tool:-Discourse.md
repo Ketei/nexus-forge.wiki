@@ -121,159 +121,36 @@ The canvas uses standard GraphEdit functionality with several key workflow enhan
 
 These nodes are the fundamental building blocks for text display, player choice, and conversation setup.
 
-#### Node Header Controls
+| Node Name | Purpose | Key Fields / Settings | Connections & Inputs | Outputs / Functionality |
+| :--- | :--- | :--- | :--- | :--- |
+| **Entry** | Defines the required starting point of the flow. | *None* | *None* | **Single Flow Output:** Connects to the first node in the conversation. |
+| **Dialog** | Primary text display node. Generates string data and signals for the GUI. | **Dialog Box:** Text field supporting advanced formatting (`{$}`, `{!}`, `{&}`).<br><br>**Character ID:** String ID for the speaker.<br><br>**Persistence:** Boolean flag to signal the GUI to keep the box visible. | **Flow Input:** From previous node.<br><br>**Character Input:** Connects to `Character Setting`.<br><br>**Dialog Input (Settings):** Connects to `Dialog Setting`.<br><br>**Dialog Input (Data):** Connects to `Localized Text` or logic for dynamic text. | **Flow Output:** Continues flow.<br><br>**Dialog End:** Exiting without connection triggers "Dialog End" signal. |
+| **Choices** | Presents multiple selection options to the user. | **Spinbox:** Sets the number of choices (1, 2, 3...). | **Flow Input:** From previous node.<br><br>**Settings Inputs:** One input per choice to connect an `Option Setting` node. | **Multiple Outputs:** One flow output for each defined choice. |
+| **End** | Visual marker for a branch conclusion. | *None* | **Flow Input:** From previous node. | *None* (Purely visual). |
 
-All nodes feature common controls in their header:
-
-| Icon | Function | Description |
-| :--- | :--- | :--- |
-| **X** | **Remove Node** | Deletes the node from the conversation graph. |
-| **Duplicate** | **Duplicate Node** | Creates an exact copy of the node, preserving internal settings and spawning it near the original. |
-| **Locale Button** | **Enable Localization** | (On **Dialog** and **Localized Text** nodes only) Marks the node as translatable, making it appear in the Localization Window. |
-
-> [!NOTE]
-> To remove the localization property use the Localization Window, locate the node in the appropriate tree (**Dialog**, **Options**, or **Text**), and click the trash bin icon.
-
-#### Node Descriptions
-
-##### 1. Entry Node
-
-* **Purpose:** The single required node that defines the starting point of the conversation flow.
-* **Connections:** Single output flow port.
-
-##### 2. Dialog Node
-
-* **Purpose:** The primary node for displaying dialogue text to the player.
-* **Output:** Generates the raw string data and signals for the user's GUI to display.
-* **Key Fields:**
-    * **Dialog Box:** The text field where you write the dialogue. It supports advanced string formatting (variable access, method calls, and phrase formats).
-    * **Character ID:** A string field for the ID of the character speaking (to be interpreted by the user's game logic).
-    * **Persistence Checkbox:** A boolean flag to signal that the user's GUI should keep the dialogue box visible until a subsequent dialogue appears or the conversation ends.
-* **Inputs:**
-    * **Flow Input:** Connects the previous node in the flow.
-    * **Character Input (Settings):** Connects to a **Character Setting Node**.
-    * **Dialog Input (Settings):** Connects to a **Dialog Setting Node**.
-    * **Dialog Input (String Data):** Allows connecting another data node (e.g., **Localized Text** or a **Conditional Value**) to supply fully dynamic text at runtime, enabling context-aware conversation lines.
-* **Dialog End:** When the flow exits a Dialog node without connecting to another node, it is considered a "Dialog End" event.
-
-##### 3. Choices Node
-
-* **Purpose:** Presents the player with multiple selection options, branching the conversation flow.
-* **Settings:** Features a **Spinbox** to set the number of choices (1, 2, 3, etc.).
-* **Connections:**
-    * **Flow Input:** Connects the previous node in the flow.
-    * **Outputs:** Generates an individual flow output for *each* choice defined.
-    * **Inputs (Settings):** Generates an input port for *each* choice to connect an **Option Setting Node**, controlling its availability.
-
-##### 4. End Node
-
-* **Purpose:** A visual utility node to clearly mark the conclusion of a specific dialogue branch.
-* **Functionality:** **Does not perform any functional action** beyond serving as a visual indicator.
-
----
-
-### IV. Settings Nodes (Controlling Display and Choice Logic)
+### IV. Settings Nodes (Display & Choice Logic)
 
 These nodes configure the parameters for Dialogue and Choice nodes.
 
-##### 1. Dialog Setting Node
-
-* **Purpose:** Provides display customization data for the connected **Dialog Node**.
-* **Inputs:**
-    * **Font Resource:** Input for a Godot Font Resource.
-    * **Scene Resource:** Input for a custom scene (e.g., a specific dialogue box template).
-    * **Text Speed Resource:** Input for a resource defining text display speed or behavior.
-* **Note:** Discourse does not implement the GUI, so it is the user's responsibility to parse and utilize the data provided by these inputs.
-
-##### 2. Character Setting Node
-
-* **Purpose:** Provides supplemental character display information for the connected **Dialog Node**.
-* **Key Fields:**
-    * **Display Name:** A string field for the name to display on the dialogue box.
-    * **Portrait ID:** A string field for the ID corresponding to the character's portrait asset.
-* **Note:** This data must be parsed and used by the user's game logic.
-
-##### 3. Option Setting Node (Crucial for Logic)
-
-* **Purpose:** Defines the runtime conditions for an individual choice option on a **Choices Node**. **This node *does* affect the final data output.**
-* **Inputs (Boolean/String Data):**
-    * **Show:** Boolean input to define if a choice is included in the output options array. **Default is `true`.** If no connection is made, the option is shown.
-    * **Unlocked:** Boolean input to define if a choice is available for selection. **Default is `true`.**
-    * **Locked Hint:** String input for text to be displayed if the option is available but locked (e.g., behind a skill requirement). **Default is an empty string (`""`).**
-* **Note:** The settings nodes are designed to allow the user to only connect inputs when they need to override the default behavior.
-
----
+| Node Name | Purpose | Key Fields | Inputs | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dialog Setting** | Provides display customization data for the connected `Dialog` node. | *None* | **Font:** Font Resource.<br>**Scene:** Scene resource.<br>**Text Speed:** Value for seconds-per-character. | User is responsible for parsing and using this data in their GUI via the `dialog_reached` signal. |
+| **Character Setting** | Provides character display info for the connected `Dialog` node. | **Display Name:** String to show in UI.<br>**Portrait ID:** String ID for the image. | *None* | User is responsible for parsing and using this data via the `dialog_reached` signal. |
+| **Option Setting** | Defines runtime conditions (logic) for a single choice in a `Choices` node. | *None* | **Show (Bool):** Is the choice included in the output?<br>**Unlocked (Bool):** Is the choice selectable?<br>**Locked Hint (String):** Text to show if locked. | **Crucial Logic:** Connect logic nodes (e.g., `Variable`, `Comparation`) here to make choices dynamic based on game state. |
 
 ### V. Logic and Flow Control Nodes
 
 These nodes allow you to direct the flow of conversation based on data, handle organization, and execute runtime events.
 
-#### 1. Dialog Branch
-
-* **Purpose:** Splits the conversation flow based on a simple true/false condition.
-* **Inputs:**
-    * **Flow Input:** Connects the previous node in the flow.
-    * **Result (Boolean):** The boolean data input (often connected to a **Comparation** or **Variable** node) that determines the output path.
-* **Outputs:**
-    * **Flow Output (True):** The path the conversation takes if the result is `true`.
-    * **Flow Output (False):** The path the conversation takes if the result is `false`.
-
-#### 2. Match
-
-* **Purpose:** A multi-path branching node similar to a switch statement, designed to work efficiently with discrete integer, float, or string values.
-* **Settings:** The expected data type (Int, Float, or String) can be toggled by clicking the type icon.
-* **Inputs:**
-    * **Flow Input:** Connects the previous node in the flow.
-    * **Value Input:** The data input (of the configured type) to be matched against the defined cases.
-* **Outputs:**
-    * **Case Outputs:** A flow output port for each defined case value.
-    * **Default Output:** A flow output port for when the input value does not match any of the defined cases.
-
-#### 3. Dialog Merge
-
-* **Purpose:** Takes multiple incoming dialogue flow paths and funnels them into a single, cohesive output path.
-* **Inputs (Dynamic):** This node begins with a single input port. A new input port is automatically generated (spawned) whenever you create a connection to the last available port.
-    * **Port Management:** To keep the node clean, if you disconnect the **second-to-last** empty input port, the **last** empty port will automatically despawn. The node is designed so there is always, at most, **one** empty input port available at the end. Disconnecting ports that are not the second-to-last one does not trigger a despawn.
-* **Output:** Single flow output to continue the conversation.
-
-#### 4. Random Select
-
-* **Purpose:** Selects one of its output dialogue paths at random, allowing for variable conversations without changing game state.
-* **Settings:**
-    * **Spinbox:** Sets the total number of selectable paths.
-    * **Weight Input:** Each output path has an optional integer input port to connect a data node (like a **Value** node) and override the default weight of `1`.
-* **Display:** If weights are explicitly set via connected **Value** nodes, the node visually displays the **percentage chance** of selection for each path. If a weight cannot be extracted, it displays `??%`.
-* **Outputs:** Multiple flow outputs, one for each option defined in the spinbox.
-
-#### 5. Pause
-
-* **Purpose:** Stops the dialogue flow logic immediately.
-* **Functionality:** Emits the internal `dialog_paused` signal, giving the user's game logic an explicit moment to halt conversation progress (e.g., for camera movement or scene transition).
-
-#### 6. Go to Anchor / Anchor
-
-These nodes are purely for visual organization and are not included in the exported dialogue file. They function as graph shortcuts to reduce long, messy connection lines.
-
-* **Anchor Node:**
-    * **Purpose:** Serves as a destination point for a **Go to Anchor** node.
-    * **Settings:** Contains a text field to define a unique string ID. The ID updates when you click outside the field.
-    * **Output:** Single flow output.
-* **Go to Anchor Node:**
-    * **Purpose:** Acts as a visual shortcut to redirect the flow to a named **Anchor** node elsewhere in the graph.
-    * **Settings:** Features a dropdown list populated with the IDs of all available **Anchor** nodes in the current conversation.
-    * **Input:** Single flow input.
-
-#### 7. Event
-
-* **Purpose:** Executes non-dialogue related actions that affect the game state, call code, or emit signals when reached in the conversation flow.
-* **Inputs:**
-    * **Flow Input:** Connects the previous node in the flow.
-    * **Set Variable Input (Data):** When data is connected, a text field appears to define a path (e.g., `player/quests_completed`) to set that variable on the `NexusForge.Blackboard` singleton.
-    * **Call Method Input (Method Node):** Connects to a **Call Method Node** to execute a specified function.
-    * **Emit Signal Input (Signal Node):** Connects to a **Signal Node** to emit a specified signal.
-* **Execution Order:** If multiple events are connected, they are executed in a fixed order: **1. Set Variable** → **2. Call Method** → **3. Emit Signal**.
-* **Note:** The **Call Method** port is designed for synchronous method calls. **It is NOT designed for asynchronous (`async`) functions; the dialogue flow will not wait for its completion before proceeding.**
-* **Output:** Single flow output to continue the conversation.
+| Node Name | Purpose | Settings / Key Fields | Inputs | Outputs / Functionality |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dialog Branch** | Splits flow based on a simple True/False condition. | *None* | **Flow Input:** From previous node.<br>**Result (Bool):** Boolean data input determining the path. | **True Path:** Flow if result is true.<br>**False Path:** Flow if result is false. |
+| **Match** | Multi-path branching (Switch statement) for Int, Float, or String. | **Type Icon:** Toggle between Int, Float, String. | **Flow Input:** From previous node.<br>**Value Input:** Data to match against cases. | **Case Outputs:** One for each defined case.<br>**Default:** Output if no case matches. |
+| **Dialog Merge** | Funnels multiple flow paths into a single output. | *None* | **Dynamic Inputs:** Ports spawn/despawn automatically. Always maintains at most one empty input port. | **Single Output:** Continues the conversation flow. |
+| **Random Select** | Randomly selects a path based on weights. | **Spinbox:** Number of paths.<br>**Display:** Shows % chance. | **Flow Input:** From previous node.<br>**Weight Input:** Optional Int input to override default weight of 1. | **Multiple Outputs:** One for each path defined in the spinbox. |
+| **Pause** | Stops flow logic immediately. | *None* | **Flow Input:** From previous node. | Emits `dialog_paused` signal to the API. |
+| **Anchor / Go to** | Visual shortcuts to jump flow without messy wires. | **ID Field:** Unique string ID for the destination. | **Anchor:** Flow Output.<br>**Go to:** Flow Input. | **Go to Anchor** instantly jumps flow to the matching **Anchor** node. (Not included in export). |
+| **Event** | Executes game logic (Variables, Methods, Signals). | *None* | **Flow Input:** From previous node.<br>**Set Variable:** Input for data to set on Blackboard.<br>**Call Method:** Connects to `Call Method` node.<br>**Emit Signal:** Connects to `Signal` node. | **Execution Order:**<br>1. Set Variable<br>2. Call Method<br>3. Emit Signal<br><br>**Note:** Not designed for asynchronous (`await`) calls. |
 
 ---
 
@@ -283,53 +160,37 @@ These nodes are used primarily to access, modify, generate, and condition the da
 
 #### A. Data Access and Generation
 
-| Node Name | Purpose & Configuration | Connections & Functionality |
-| :--- | :--- | :--- |
-| **Value** | Represents a static, immediate data value. | **Output:** Single data output port. |
-| | **Type Configuration:** Data type (Int, Float, Bool, String) can be toggled by clicking the type icon. | **Functionality:** Provides a hardcoded value to connected nodes. |
-| **Variable** | Retrieves a dynamic variable from global storage. | **Input:** Text field to input the variable path (e.g., `player/name`). |
-| | **Type Configuration:** Output type can be selected by clicking the icon to ensure type safety for connected inputs. | **Output:** Single data output port. |
-| | | **Functionality:** Gets the variable value from the `NexusForge.Blackboard` singleton at runtime. |
-| **Random Value** | Generates a random value based on configurable ranges or probability. | **Type Configuration:** Output type can be selected by clicking the icon on the output port. |
-| | **Settings:** **Float/Int:** Provides Min and Max range fields. **Boolean:** Offers a "True probability" percentage field to configure the chance of returning `true`. | **Output:** Single data output port (type-matched). |
-| **Localized Text** | Provides translatable string data for other nodes. | **Localization:** This node is **ALWAYS** localized and will appear in the Localization Window. |
-| | **Output:** Single string output port. | **Functionality:** Supplies localized string text to inputs that accept string data (e.g., a **Dialog Node** input port). |
+| Node Name | Purpose | Configuration & Settings | Outputs & Functionality |
+| :--- | :--- | :--- | :--- |
+| **Value** | Represents a static, immediate data value. | **Type Icon:** Toggle data type (Int, Float, Bool, String). | **Single Data Output:** Provides the hardcoded value to connected nodes. |
+| **Variable** | Retrieves a dynamic variable from global storage. | **Variable Path:** Text field to define the path (e.g., `player/name`).<br>**Type Icon:** Select output type to ensure type safety. | **Single Data Output:** Fetches the value from the `NexusForge.Blackboard` singleton at runtime. |
+| **Random Value** | Generates a random value based on configurable ranges or probability. | **Type Icon:** Toggle type on the output port.<br>**Settings:**<br>• *Float/Int:* Min and Max ranges.<br>• *Bool:* "True probability" percentage. | **Single Data Output:** Returns a random value of the selected type. |
+| **Localized Text** | Provides translatable string data for other nodes. | **Localization:** Automatically detected and included in the Localization Window. | **Single String Output:** Supplies localized string text to inputs that accept string data (e.g., a **Dialog Node** input). |
 
 #### B. Conditional and Comparison Nodes
 
-| Node Name | Purpose & Configuration | Connections & Functionality |
-| :--- | :--- | :--- |
-| **Conditional Value** | Provides one of two different data values based on a boolean condition. | **Inputs:** **Condition (Boolean):** The boolean result that determines the output. **True Value (Any):** Data output if the condition is `true`. **False Value (Any):** Data output if the condition is `false`. |
-| | | **Output:** Single data output port (type-matched to the True/False inputs). |
-| **Comparation** | Compares two data inputs and returns a boolean result. | **Inputs:** **Input A (Any)** and **Input B (Any)** for the values to be compared. |
-| | **Operator Configuration:** The comparison operator (e.g., `==`, `>`, `<`) can be changed by clicking the icon between inputs A and B. | **Output:** Single boolean output port. |
-| **Type Guard** | Ensures data integrity by verifying the input data type and providing a fallback. | **Input:** Single data input port. |
-| | **Connection Logic:** When the output port is connected (e.g., to a string input), a fallback field matching that expected type appears on the node. | **Output:** Single data output port. |
-| | **Fallback Field:** If the runtime data from the input port does not match the expected type, the value in the fallback field is used instead. (e.g., String: text field, Float/Int: spinbox, Bool: checkbox). |
+| Node Name | Purpose | Inputs (Ports) | Outputs & Logic |
+| :--- | :--- | :--- | :--- |
+| **Conditional Value** | Provides one of two different data values based on a boolean condition. | **Condition (Bool):** Determines the path.<br>**True Value:** Data used if true.<br>**False Value:** Data used if false. | **Single Data Output:** Passes through the data from either the True or False input based on the condition. |
+| **Comparation** | Compares two data inputs to return a boolean result. | **Input A:** First value.<br>**Input B:** Second value. | **Configuration:** Click the operator icon between inputs to change logic (`==`, `>`, `<`, etc.).<br>**Single Boolean Output:** Result of the comparison. |
+| **Type Guard** | Ensures data integrity by verifying input type and providing a fallback. | **Data Input:** The value to check. | **Fallback Field:** If input data fails the type check, the value defined here (Text/Spinbox/Checkbox) is used instead.<br>**Single Data Output:** Safe, type-assured data. |
 
 #### C. Event and Method Nodes
 
-| Node Name | Purpose & Configuration | Connections & Functionality |
-| :--- | :--- | :--- |
-| **Signal** | Prepares a signal to be emitted by an **Event** node. | **Settings:** Allows selection of signals defined on the `DiscourseAPI` class (`addons/nexus_forge/resources/parser/discourse_api.gd`). |
-| | **Inputs:** Automatically spawns input ports matching the name and type of arguments defined in the selected signal's signature (e.g., `signal door_opened(fast: bool)` spawns a boolean input port named `fast`). | **Output:** Connects only to the **Emit Signal** input port of an **Event** node. |
-| **Call Method** | Prepares a synchronous method call to be executed by an **Event** node. | **Settings:** Lists **ALL** methods defined in the `DiscourseAPI` class. |
-| | **Inputs:** Automatically spawns input ports to match the arguments in the selected method's signature. | **Output:** Connects only to the **Call Method** input port of an **Event** node. |
-| **Call Method (Return)** | Prepares a method call and provides its return value as data. | **Settings:** Lists **ONLY** methods defined in the `DiscourseAPI` class that have a return value. |
-| | **Inputs:** Automatically spawns input ports to match the arguments in the selected method's signature. | **Output:** Single data output port. The type matches the method's return type; if the return type is not a basic data type (Int, Float, Bool, String), the output type defaults to **Any**. |
-| **Event Data** | Executes synchronous events within the data graph (independent of the dialogue flow). | **Inputs:** Begins with one event input port. For an output to appear, a data-providing node must be connected to the **top-most** input port. |
-| | **Event Execution:** The event logic (Set Variable, Call Method, Emit Signal) is executed in the order: **Set variable** → **Call method** → **Emit signal**. | **Output:** If an output port is spawned, its type matches the data type of the top-most input port. |
+| Node Name | Purpose | Configuration & Settings | Inputs & Outputs |
+| :--- | :--- | :--- | :--- |
+| **Signal** | Prepares a signal to be emitted by an **Event** node. | **Select Signal:** Choose from signals defined in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path). | **Inputs:** Auto-spawns ports matching signal arguments.</br>**Output:** Connects *only* to the **Emit Signal** port of an Event node. |
+| **Call Method** | Prepares a synchronous method call for an **Event** node. | **Select Method:** Choose from methods defined in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path). | **Inputs:** Auto-spawns ports matching method arguments.<br>**Output:** Connects *only* to the **Call Method** port of an Event node. |
+| **Call Method (Return)** | Calls a method and retrieves its return value as data. | **Select Method:** Choose from methods in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) that return a value. | **Inputs:** Auto-spawns ports matching method arguments.<br>**Output:** Single data port matching the method's return type (or `Any`). |
+| **Event Data** | Executes events/logic within the data graph (independent of flow). | **Execution Order:**<br>1. Set Variable<br>2. Call Method<br>3. Emit Signal | **Inputs:** One event input. Connecting a data source to the *top-most* input enables the output.<br>**Output:** Passes through the data from the top input. |
 
 #### D. Utility Nodes (Visual and Resource Management)
 
-| Node Name | Purpose & Configuration | Connections & Functionality |
-| :--- | :--- | :--- |
-| **Comment** | Provides space for text notes and documentation directly on the graph. | **Connections:** Does not connect to any other node. |
-| **Resource** | A node that represents a path to a custom resource file. | **Configuration:** Features a text box where a user can drag and drop a file from the Godot FileSystem dock to automatically set the path. |
-| | **Output:** Single output port of type **Resource**. This port is primarily designed to connect to the **Font Resource** and **Scene Resource** inputs on the **Dialog Setting** node. | **Functionality:** Provides the resource path as data (stored and transmitted as a string). |
-| **Frame** | **(Note: This is technically a canvas element, not a node listed in the side panel.)** A visual group for holding multiple nodes. | **Configuration:** Double-clicking the top-center allows for a custom title. Buttons allow changing the tint color or removing the frame. |
-| | **Functionality:** Moving the frame moves all contained nodes. Frames resize automatically when nodes are added or moved inside them. |
-
+| Node Name | Purpose | Configuration | Functionality |
+| :--- | :--- | :--- | :--- |
+| **Comment** | Provides space for text notes and documentation. | **Text Area:** Editable field for notes. | *No connections.* Visual aid only. |
+| **Resource** | Represents a path to a custom resource file. | **Drag-and-Drop Field:** Drag a file from FileSystem to set the path. | **Single Resource Output:** Designed to connect to **Font** and **Scene** inputs on the **Dialog Setting** node. |
+| **Frame** | A visual group container for organizing nodes. | **Title:** Double-click top-center to edit.<br>**Controls:** Buttons to change tint or delete the frame. | **Grouping:** Moving the frame moves all contained nodes. Resizes automatically to fit contents. |
 ---
 
 ### VII. Advanced String Formatting and Localization
@@ -345,14 +206,14 @@ All dynamic formatting is contained within curly braces `{}` and uses a special 
 | Prefix | Name | Source | Use Case |
 | :--- | :--- | :--- | :--- |
 | **`{$...}`** | **Variable Access** | Retrieves data directly from the `NexusForge.Blackboard` singleton. | Inserting player name, currency count, or quest progress into text. |
-| **`{! ...}`** | **Method Call** | Calls a function defined within the **DiscourseAPI** script and uses its return value. | Calculating damage, generating dynamic insults, or conditional pluralization. |
+| **`{!...}`** | **Method Call** | Calls a function defined within the **DiscourseAPI**[<sup>[1]</sup>](#api-file-path) script and uses its return value. | Calculating damage, generating dynamic insults, or conditional pluralization. |
 | **`{&...}`** | **Phrase Key** | Substitutes text with a globally defined, localized **Format Phrase** (created in the Localization Window). | Reusing complex, localized phrases like greetings or farewells. |
 
 #### 7.2 Advanced Method Calls (`{! ...}`)
 
 The method call syntax allows for powerful interaction with your game's underlying GDScript through the `DiscourseAPI` class.
 
-* **Basic Call:** You call a method defined in `DiscourseAPI` and the node replaces the tag with the method's return value.
+* **Basic Call:** You call a method defined in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) and the node replaces the tag with the method's return value.
     * *Example:* `"You found {!get_item_count}"` calls the function `get_item_count()` and inserts the returned integer/string.
 
 * **Argument Passing (Available in Nodes Only):** Arguments can be passed to the method by appending them after the function name, separated by a vertical bar (`|`).
@@ -495,7 +356,7 @@ The array argument passed by `options_reached` contains a list of available choi
 
 | Name | Type | Purpose |
 | :--- | :--- | :--- |
-| **`API`** | `DiscourseAPI` Instance | An instance of the underlying API class. Allows developers to change any variables or settings defined within the `DiscourseAPI` script at runtime. |
+| **`API`** | `DiscourseAPI` Instance | An instance of the underlying API class. Allows developers to change any variables or settings defined within the `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) script at runtime. |
 | **`language`** | `String` | The current language code (e.g., `"en"`) used for localization lookups. Changing this updates the localized text provided by subsequent signals. |
 | **`region`** | `String` | The current country code (e.g., `"US"`). Combined with `language`, this forms the full locale. Changing this updates the localized text provided by subsequent signals. |
 
@@ -513,3 +374,7 @@ For advanced users, two constants can be modified in the parser base script (`ad
 
 1.  **`RANDOM_DEFAULT_WEIGHT`**: Defines the base integer weight used for all options in a **Random Select** node when no explicit weight is provided.
 2.  **`FLOAT_SNAP`**: Defaults to `0.01`. This value defines the snapping point (or cutoff) for floats generated by the **Random Value** node in float mode. (e.g., a snap of `0.01` cuts `1.25698` to `1.25`).
+
+#### X. Footnotes
+<a name="api-file-path"></a>
+1. File located by default on `res://addons/nexus_forge/resources/parser/discourse_api.gd`.
