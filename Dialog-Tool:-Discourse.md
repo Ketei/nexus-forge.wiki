@@ -388,4 +388,4 @@ For advanced users, two constants can be modified in the parser base script (`ad
 
 # VII. Footnotes
 <a name="api-file-path"></a>
-1. File located by default on `res://addons/nexus_forge/resources/parser/discourse_api.gd`.
+1. Default file location of DiscourseAPI: `res://addons/nexus_forge/resources/parser/discourse_api.gd`.
