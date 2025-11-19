@@ -92,7 +92,7 @@ This specialized interface is designed for efficient localization and phrase man
 The layout of the center area changes based on the node type being edited:
 
 | Node Type | Editor View |
-| :--- | :--- |
+| --- | --- |
 | **Text** | Displays the **Original Text** (in the default language) above, and the editable field for the **Selected Language Text** below. |
 | **Options** | A three-column table showing the Choice Index, the **Default Language Text**, and the editable field for the **Selected Language Text**. |
 
