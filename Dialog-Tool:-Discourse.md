@@ -135,10 +135,10 @@ These nodes are the fundamental building blocks for text display, player choice,
 
 | Node Name | Purpose | Key Fields / Settings | Connections & Inputs | Outputs / Functionality |
 | --- | --- | --- | --- | --- |
-| **Entry** | Defines the required starting point of the flow. | *None* | *None* | **Single Flow Output:** Connects to the first node in the conversation. |
+| **Entry** | Defines the required starting point of the flow. | _None_ | _None_ | **Single Flow Output:** Connects to the first node in the conversation. |
 | **Dialog** | Primary text display node. Generates string data and signals for the GUI. | **Dialog Box:** Text field supporting advanced formatting (`{$}`, `{!}`, `{&}`).<br><br>**Character ID:** String ID for the speaker.<br><br>**Persistence:** Boolean flag to signal the GUI to keep the box visible. | **Flow Input:** From previous node.<br><br>**Character Input:** Connects to `Character Setting`.<br><br>**Dialog Input (Settings):** Connects to `Dialog Setting`.<br><br>**Dialog Input (Data):** Connects to `Localized Text` or logic for dynamic text. | **Flow Output:** Continues flow.<br><br>**Dialog End:** Exiting without connection triggers "Dialog End" signal. |
 | **Choices** | Presents multiple selection options to the user. | **Spinbox:** Sets the number of choices (1, 2, 3...). | **Flow Input:** From previous node.<br><br>**Settings Inputs:** One input per choice to connect an `Option Setting` node. | **Multiple Outputs:** One flow output for each defined choice. |
-| **End** | Visual marker for a branch conclusion. | *None* | **Flow Input:** From previous node. | *None* (Purely visual). |
+| **End** | Visual marker for a branch conclusion. | _None_ | **Flow Input:** From previous node. | _None_ (Purely visual). |
 
 ## 3.2. Settings Nodes (Display & Choice Logic)
 
@@ -146,9 +146,9 @@ These nodes configure the parameters for Dialogue and Choice nodes.
 
 | Node Name | Purpose | Key Fields | Inputs | Notes |
 | --- | --- | --- | --- | --- |
-| **Dialog Setting** | Provides display customization data for the connected `Dialog` node. | *None* | **Font:** Font Resource.<br>**Scene:** Scene resource.<br>**Text Speed:** Value for seconds-per-character. | User is responsible for parsing and using this data in their GUI via the `dialog_reached` signal. |
-| **Character Setting** | Provides character display info for the connected `Dialog` node. | **Display Name:** String to show in UI.<br>**Portrait ID:** String ID for the image. | *None* | User is responsible for parsing and using this data via the `dialog_reached` signal. |
-| **Option Setting** | Defines runtime conditions (logic) for a single choice in a `Choices` node. | *None* | **Show (Bool):** Is the choice included in the output?<br>**Unlocked (Bool):** Is the choice selectable?<br>**Locked Hint (String):** Text to show if locked. | **Crucial Logic:** Connect logic nodes (e.g., `Variable`, `Comparation`) here to make choices dynamic based on game state. |
+| **Dialog Setting** | Provides display customization data for the connected `Dialog` node. | _None_ | **Font:** Font Resource.<br>**Scene:** Scene resource.<br>**Text Speed:** Value for seconds-per-character. | User is responsible for parsing and using this data in their GUI via the `dialog_reached` signal. |
+| **Character Setting** | Provides character display info for the connected `Dialog` node. | **Display Name:** String to show in UI.<br>**Portrait ID:** String ID for the image. | _None_ | User is responsible for parsing and using this data via the `dialog_reached` signal. |
+| **Option Setting** | Defines runtime conditions (logic) for a single choice in a `Choices` node. | _None_ | **Show (Bool):** Is the choice included in the output?<br>**Unlocked (Bool):** Is the choice selectable?<br>**Locked Hint (String):** Text to show if locked. | **Crucial Logic:** Connect logic nodes (e.g., `Variable`, `Comparation`) here to make choices dynamic based on game state. |
 
 ## 3.3. Logic and Flow Control Nodes
 
@@ -156,13 +156,13 @@ These nodes allow you to direct the flow of conversation based on data, handle o
 
 | Node Name | Purpose | Settings / Key Fields | Inputs | Outputs / Functionality |
 | --- | --- | --- | --- | --- |
-| **Dialog Branch** | Splits flow based on a simple True/False condition. | *None* | **Flow Input:** From previous node.<br>**Result (Bool):** Boolean data input determining the path. | **True Path:** Flow if result is true.<br>**False Path:** Flow if result is false. |
+| **Dialog Branch** | Splits flow based on a simple True/False condition. | _None_ | **Flow Input:** From previous node.<br>**Result (Bool):** Boolean data input determining the path. | **True Path:** Flow if result is true.<br>**False Path:** Flow if result is false. |
 | **Match** | Multi-path branching (Switch statement) for Int, Float, or String. | **Type Icon:** Toggle between Int, Float, String. | **Flow Input:** From previous node.<br>**Value Input:** Data to match against cases. | **Case Outputs:** One for each defined case.<br>**Default:** Output if no case matches. |
-| **Dialog Merge** | Funnels multiple flow paths into a single output. | *None* | **Dynamic Inputs:** Ports spawn/despawn automatically. Always maintains at most one empty input port. | **Single Output:** Continues the conversation flow. |
+| **Dialog Merge** | Funnels multiple flow paths into a single output. | _None_ | **Dynamic Inputs:** Ports spawn/despawn automatically. Always maintains at most one empty input port. | **Single Output:** Continues the conversation flow. |
 | **Random Select** | Randomly selects a path based on weights. | **Spinbox:** Number of paths.<br>**Display:** Shows % chance. | **Flow Input:** From previous node.<br>**Weight Input:** Optional Int input to override default weight of 1. | **Multiple Outputs:** One for each path defined in the spinbox. |
-| **Pause** | Stops flow logic immediately. | *None* | **Flow Input:** From previous node. | Emits `dialog_paused` signal to the API. |
+| **Pause** | Stops flow logic immediately. | _None_ | **Flow Input:** From previous node. | Emits `dialog_paused` signal to the API. |
 | **Anchor / Go to** | Visual shortcuts to jump flow without messy wires. | **ID Field:** Unique string ID for the destination. | **Anchor:** Flow Output.<br>**Go to:** Flow Input. | **Go to Anchor** instantly jumps flow to the matching **Anchor** node. (Not included in export). |
-| **Event** | Executes game logic (Variables, Methods, Signals). | *None* | **Flow Input:** From previous node.<br>**Set Variable:** Input for data to set on Blackboard.<br>**Call Method:** Connects to `Call Method` node.<br>**Emit Signal:** Connects to `Signal` node. | **Execution Order:**<br>1. Set Variable<br>2. Call Method<br>3. Emit Signal<br><br>**Note:** Not designed for asynchronous (`await`) calls. |
+| **Event** | Executes game logic (Variables, Methods, Signals). | _None_ | **Flow Input:** From previous node.<br>**Set Variable:** Input for data to set on Blackboard.<br>**Call Method:** Connects to `Call Method` node.<br>**Emit Signal:** Connects to `Signal` node. | **Execution Order:**<br>1. Set Variable<br>2. Call Method<br>3. Emit Signal<br><br>**Note:** Not designed for asynchronous (`await`) calls. |
 
 ---
 
@@ -303,11 +303,11 @@ The singleton emits the following signals to inform your game logic about the co
 
 | Signal Name | Arguments | When Emitted |
 | --- | --- | --- |
-| **`dialog_started`** | None | Emitted when a conversation officially begins via the `next_dialog()` function. *Not* emitted if the dialogue was already loaded or running. |
-| **`dialog_finished`**| None | Emitted when the conversation flow reaches its end. |
-| **`dialog_paused`** | None | Emitted when the flow encounters a **Pause** node. |
-| **`dialog_reached`** | `data: Dictionary` | Emitted when the flow reaches a **Dialog Node**. |
-| **`options_reached`**| `options: Array[Dictionary]`| Emitted when the flow reaches a **Choices Node**. |
+| **`dialog_started`** | _None_ | Emitted when a conversation officially begins via the `next_dialog()` function. *Not* emitted if the dialogue was already loaded or running. |
+| **`dialog_finished`**| _None_ | Emitted when the conversation flow reaches its end. |
+| **`dialog_paused`** | _None_ | Emitted when the flow encounters a **Pause** node. |
+| **`dialog_reached`** | `Dictionary` | Emitted when the flow reaches a **Dialog Node**. |
+| **`options_reached`**| `Array[Dictionary]`| Emitted when the flow reaches a **Choices Node**. |
 
 ### A. Data Structure for `dialog_reached`
 
