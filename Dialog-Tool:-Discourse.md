@@ -134,7 +134,7 @@ The canvas uses standard GraphEdit functionality with several key workflow enhan
 These nodes are the fundamental building blocks for text display, player choice, and conversation setup.
 
 | Node Name | Purpose | Key Fields / Settings | Connections & Inputs | Outputs / Functionality |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | **Entry** | Defines the required starting point of the flow. | *None* | *None* | **Single Flow Output:** Connects to the first node in the conversation. |
 | **Dialog** | Primary text display node. Generates string data and signals for the GUI. | **Dialog Box:** Text field supporting advanced formatting (`{$}`, `{!}`, `{&}`).<br><br>**Character ID:** String ID for the speaker.<br><br>**Persistence:** Boolean flag to signal the GUI to keep the box visible. | **Flow Input:** From previous node.<br><br>**Character Input:** Connects to `Character Setting`.<br><br>**Dialog Input (Settings):** Connects to `Dialog Setting`.<br><br>**Dialog Input (Data):** Connects to `Localized Text` or logic for dynamic text. | **Flow Output:** Continues flow.<br><br>**Dialog End:** Exiting without connection triggers "Dialog End" signal. |
 | **Choices** | Presents multiple selection options to the user. | **Spinbox:** Sets the number of choices (1, 2, 3...). | **Flow Input:** From previous node.<br><br>**Settings Inputs:** One input per choice to connect an `Option Setting` node. | **Multiple Outputs:** One flow output for each defined choice. |
@@ -145,7 +145,7 @@ These nodes are the fundamental building blocks for text display, player choice,
 These nodes configure the parameters for Dialogue and Choice nodes.
 
 | Node Name | Purpose | Key Fields | Inputs | Notes |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | **Dialog Setting** | Provides display customization data for the connected `Dialog` node. | *None* | **Font:** Font Resource.<br>**Scene:** Scene resource.<br>**Text Speed:** Value for seconds-per-character. | User is responsible for parsing and using this data in their GUI via the `dialog_reached` signal. |
 | **Character Setting** | Provides character display info for the connected `Dialog` node. | **Display Name:** String to show in UI.<br>**Portrait ID:** String ID for the image. | *None* | User is responsible for parsing and using this data via the `dialog_reached` signal. |
 | **Option Setting** | Defines runtime conditions (logic) for a single choice in a `Choices` node. | *None* | **Show (Bool):** Is the choice included in the output?<br>**Unlocked (Bool):** Is the choice selectable?<br>**Locked Hint (String):** Text to show if locked. | **Crucial Logic:** Connect logic nodes (e.g., `Variable`, `Comparation`) here to make choices dynamic based on game state. |
@@ -155,7 +155,7 @@ These nodes configure the parameters for Dialogue and Choice nodes.
 These nodes allow you to direct the flow of conversation based on data, handle organization, and execute runtime events.
 
 | Node Name | Purpose | Settings / Key Fields | Inputs | Outputs / Functionality |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | **Dialog Branch** | Splits flow based on a simple True/False condition. | *None* | **Flow Input:** From previous node.<br>**Result (Bool):** Boolean data input determining the path. | **True Path:** Flow if result is true.<br>**False Path:** Flow if result is false. |
 | **Match** | Multi-path branching (Switch statement) for Int, Float, or String. | **Type Icon:** Toggle between Int, Float, String. | **Flow Input:** From previous node.<br>**Value Input:** Data to match against cases. | **Case Outputs:** One for each defined case.<br>**Default:** Output if no case matches. |
 | **Dialog Merge** | Funnels multiple flow paths into a single output. | *None* | **Dynamic Inputs:** Ports spawn/despawn automatically. Always maintains at most one empty input port. | **Single Output:** Continues the conversation flow. |
@@ -173,7 +173,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 ### A. Data Access and Generation
 
 | Node Name | Purpose | Configuration & Settings | Outputs & Functionality |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | **Value** | Represents a static, immediate data value. | **Type Icon:** Toggle data type (Int, Float, Bool, String). | **Single Data Output:** Provides the hardcoded value to connected nodes. |
 | **Variable** | Retrieves a dynamic variable from global storage. | **Variable Path:** Text field to define the path (e.g., `player/name`).<br>**Type Icon:** Select output type to ensure type safety. | **Single Data Output:** Fetches the value from the `NexusForge.Blackboard` singleton at runtime. |
 | **Random Value** | Generates a random value based on configurable ranges or probability. | **Type Icon:** Toggle type on the output port.<br>**Settings:**<br>• *Float/Int:* Min and Max ranges.<br>• *Bool:* "True probability" percentage. | **Single Data Output:** Returns a random value of the selected type. |
@@ -182,7 +182,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 ### B. Conditional and Comparison Nodes
 
 | Node Name | Purpose | Inputs (Ports) | Outputs & Logic |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | **Conditional Value** | Provides one of two different data values based on a boolean condition. | **Condition (Bool):** Determines the path.<br>**True Value:** Data used if true.<br>**False Value:** Data used if false. | **Single Data Output:** Passes through the data from either the True or False input based on the condition. |
 | **Comparation** | Compares two data inputs to return a boolean result. | **Input A:** First value.<br>**Input B:** Second value. | **Configuration:** Click the operator icon between inputs to change logic (`==`, `>`, `<`, etc.).<br>**Single Boolean Output:** Result of the comparison. |
 | **Type Guard** | Ensures data integrity by verifying input type and providing a fallback. | **Data Input:** The value to check. | **Fallback Field:** If input data fails the type check, the value defined here (Text/Spinbox/Checkbox) is used instead.<br>**Single Data Output:** Safe, type-assured data. |
@@ -190,7 +190,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 ## 3.5. Event and Method Nodes
 
 | Node Name | Purpose | Configuration & Settings | Inputs & Outputs |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | **Signal** | Prepares a signal to be emitted by an **Event** node. | **Select Signal:** Choose from signals defined in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path). | **Inputs:** Auto-spawns ports matching signal arguments.</br>**Output:** Connects *only* to the **Emit Signal** port of an Event node. |
 | **Call Method** | Prepares a synchronous method call for an **Event** node. | **Select Method:** Choose from methods defined in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path). | **Inputs:** Auto-spawns ports matching method arguments.<br>**Output:** Connects *only* to the **Call Method** port of an Event node. |
 | **Call Method (Return)** | Calls a method and retrieves its return value as data. | **Select Method:** Choose from methods in `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) that return a value. | **Inputs:** Auto-spawns ports matching method arguments.<br>**Output:** Single data port matching the method's return type (or `Any`). |
@@ -199,7 +199,7 @@ These nodes are used primarily to access, modify, generate, and condition the da
 ## 3.6. Utility Nodes (Visual and Resource Management)
 
 | Node Name | Purpose | Configuration | Functionality |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | **Comment** | Provides space for text notes and documentation. | **Text Area:** Editable field for notes. | *No connections.* Visual aid only. |
 | **Resource** | Represents a path to a custom resource file. | **Drag-and-Drop Field:** Drag a file from FileSystem to set the path. | **Single Resource Output:** Designed to connect to **Font** and **Scene** inputs on the **Dialog Setting** node. |
 | **Frame** | A visual group container for organizing nodes. | **Title:** Double-click top-center to edit.<br>**Controls:** Buttons to change tint or delete the frame. | **Grouping:** Moving the frame moves all contained nodes. Resizes automatically to fit contents. |
@@ -216,7 +216,7 @@ The formatting syntax is processed in **Dialog Nodes**, **Choices Nodes**, and t
 All dynamic formatting is contained within curly braces `{}` and uses a special prefix to define the source of the data:
 
 | Prefix | Name | Source | Use Case |
-| :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- |
 | **`{$...}`** | **Variable Access** | Retrieves data directly from the `NexusForge.Blackboard` singleton. | Inserting player name, currency count, or quest progress into text. |
 | **`{!...}`** | **Method Call** | Calls a function defined within the **DiscourseAPI**[<sup>[1]</sup>](#api-file-path) script and uses its return value. | Calculating damage, generating dynamic insults, or conditional pluralization. |
 | **`{&...}`** | **Phrase Key** | Substitutes text with a globally defined, localized **Format Phrase** (created in the Localization Window). | Reusing complex, localized phrases like greetings or farewells. |
@@ -302,7 +302,7 @@ The Discourse tool is accessed programmatically via the **`NexusForge.Discourse`
 The singleton emits the following signals to inform your game logic about the conversation state:
 
 | Signal Name | Arguments | When Emitted |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | **`dialog_started`** | None | Emitted when a conversation officially begins via the `next_dialog()` function. *Not* emitted if the dialogue was already loaded or running. |
 | **`dialog_finished`**| None | Emitted when the conversation flow reaches its end. |
 | **`dialog_paused`** | None | Emitted when the flow encounters a **Pause** node. |
@@ -326,7 +326,7 @@ The dictionary argument passed by `dialog_reached` contains all necessary data f
 }
 ```
 | Key | Purpose | Data type |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `dialog_text` | Contains the text to be displayed. | `String` |
 | `character_id` | The ID of the character the dialog comes from. | `StringName` |
 | `persist` | A value representing if the textbox should remain on screen. | `Bool` |
@@ -352,7 +352,7 @@ The array argument passed by `options_reached` contains a list of available choi
 ]
 ```
 | Key | Purpose | Data type |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | `unlocked` | Represents if the option is available to be picked (Greyed out) | `Bool` |
 | `text` | Will be the text to be displayed. If `unlocked` is `true` then `text` will be the lock hint. | `String` |
 | `target` | The UUID of the next node this choice points to | `StringName` |
@@ -366,7 +366,7 @@ The array argument passed by `options_reached` contains a list of available choi
 ## 6.2 Public Variables and Objects
 
 | Name | Type | Purpose |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | **`API`** | `DiscourseAPI` Instance | An instance of the underlying API class. Allows developers to change any variables or settings defined within the `DiscourseAPI`[<sup>[1]</sup>](#api-file-path) script at runtime. |
 | **`language`** | `String` | The current language code (e.g., `"en"`) used for localization lookups. Changing this updates the localized text provided by subsequent signals. |
 | **`region`** | `String` | The current country code (e.g., `"US"`). Combined with `language`, this forms the full locale. Changing this updates the localized text provided by subsequent signals. |
@@ -374,7 +374,7 @@ The array argument passed by `options_reached` contains a list of available choi
 ## 6.3 Functions
 
 | Function Signature | Purpose and Usage |
-| :--- | :--- |
+| --- | --- |
 | **`load_dialog(path: String, starting_id: String = "")`** | Loads a conversation resource (`.tres`) from the given `path`. If provided, the optional `starting_id` sets the initial position. The `starting_id` can be either the **Node ID** (name given in the bottom-left panel) or the **Node's UUID**. |
 | **`set_dialog_id(id: String)`** | Manually sets the current position within the loaded conversation graph. The `id` can be a Node ID or a UUID. **Note:** If `load_dialog()` is called afterward, this ID will be overridden. |
 | **`next_dialog()`** | Advances the conversation flow one step. **Behavior:** If a dialog has not started, it emits `dialog_started`. If the flow hits an end node, it emits `dialog_finished`. If called after a dialog has finished (without a subsequent `set_dialog_id()`), the conversation will restart from the **Entry Node**. |
