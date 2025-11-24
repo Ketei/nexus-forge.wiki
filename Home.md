@@ -1,5 +1,8 @@
 **Nexus Forge** is a modular, open-source toolset designed to serve as the structural backbone for **Godot 4.4+** projects. Built entirely in GDScript, it provides a collection of specialized tools that handle complex game logic and state management while remaining strictly UI-agnostic giving creative freedom over how data is presented to the player.
 
+> [!WARNING]
+> Nexus Forge does NOT implement an **UndoRedo** system, meaning that any action taken in the plugin can't be undone.
+
 ## Access and Documentation
 
 * **The Singleton:** All tools and runtime data are accessed via the central **`NexusForge`** singleton.
