@@ -1,7 +1,7 @@
 **Nexus Forge** is a toolset designed to serve as the foundation for **Godot 4.4+** projects. It provides a collection of tools to handle different tasks while remaining strictly UI-agnostic giving creative freedom over how data is presented to the player.
 
 > [!WARNING]
-> Nexus Forge does NOT implement an **UndoRedo** system, meaning that any action taken in the plugin can't be undone with `ctrl + z`.
+> Nexus Forge does NOT implement an **UndoRedo** system, meaning that any action taken in the plugin can't be undone with `ctrl + z`. A future implementation is planned once the plugin is out of alpha.
 
 ## Access and Documentation
 
