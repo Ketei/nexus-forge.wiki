@@ -37,4 +37,4 @@ Nexus Forge registers several custom classes globally to ensure seamless integra
 * `Cache`, `ResourceCache`
 * `RandomWeightedPool`
 * `RangeInt`, `RangeFloat`
-* `ArrayUtils`, `RangeUtils`, `StringUtils`
+* `ArrayUtils`, `RangeUtils`, `StringUtils`, `DictUtils`
