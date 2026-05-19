@@ -38,3 +38,7 @@ Nexus Forge registers several custom classes globally to ensure seamless integra
 * `RandomWeightedPool`
 * `RangeInt`, `RangeFloat`
 * `ArrayUtils`, `RangeUtils`, `StringUtils`, `DictUtils`
+
+## Settings
+****You can configure**** a few aspects of Nexus Forge through the godot's ProjectSettings such as ****what modules get loaded**** (Discourse, Items, etc.), the behaviour of the scroll wheel on Discourse GraphEdit, If a custom scene is used to preview the dialogs, and if you want to recompile the documetation when the plugin launches.
+> On Godot 4.4 and 4.5 I believe, there was an issue where documentation wouldn't display unless the script was recompiled. Recompiling is harmless but adds to the load time and disk usage during start-up.
