@@ -29,7 +29,7 @@ Nexus Forge registers several custom classes globally to ensure seamless integra
 ### Data Structures & Components
 * `SkillSet`, `TraitBlock`, `StatBlock`
 * `RecipeSheet`, `RecipeItem`
-* `QuestData`, `QuestStage`, `QuestStep`
+* `Quest`, `QuestStage`, `QuestStep`
 
 ### Utility & Helper Classes
 * `UUID`
