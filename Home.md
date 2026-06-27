@@ -2,40 +2,62 @@
 **Nexus Forge** is a modular toolset designed to create and handle the creation and processing of data (dialogues, characters, items, etc.) through easy-to-use interfaces and remain UI-agnostic in-game by making use of built-in and custom signals.
 
 ## Dialogues
-Create complex dialogues with an easy-to-use interface. Dialogues allow for a high level of customisability by allowing you to change the text dynamically via the use of variables (Blackboard), methods (API) and randomised segments.
+* Create dialogues with a graph-based easy-to-use visual interface.
+* Create complex dialogues with a large range of nodes, such as choices, random & conditional paths and complex events that set variables (Blackboard), call methods and emit signals.
+* Create dynamic text by making use of the custom parser. Select random strings out of a group, get a variable and display it as a string or call a method to obtain it. There are many possibilities.
+* Use context-aware strings that changed based on available data.
+* Create localized dialogues and preview it using the built-in previewer or provide your own
+* Set up live-preview of your dialogue for the localization window.
 
 ## Global Data
-Manage globally-accessible data via the Blackboard. This module is also used to format strings on other modules. Create and access variables in a folder-like system.
+* Manage globally-accessible data via the Blackboard.
+* Structured in a folder-like system.
+
+This module is also used to format strings on other modules.
 
 ## Characters
-Create character sheets and define its gender, species, custom data, stats (and their ranges), skills and traits.
+* Create detailed character sheets
+* Character sheets can contain basic data such as a name and gender, or complex data such as a species, stats, skills, traits and custom data.
+* Depending on settings, you'll be able to access your characters directly, no need to register them first in the singleton.
 
 ## Species
-Create different species and define the properties of each and the relations to each other. Create complex species via hybridization and obtain unique stat combinations with the genetic inheritance system.
+* Create species and subspecies with unique names, descriptions and custom stats.
+* Create unique species using the hybridization system
+* Using the genetic inheritance system, your species can obtain the stats of their ancestors perfectly or partially.
+
 
 ## Stats/Skills/Traits
-Define the name and description for stats, skills and traits. Assign custom data to each too.
+* Define basic data for your stats, skills and traits
+* Customise them further by adding custom data to each.
+
 
 ## Items
-Create items and customise their name, description, rarity, value and more.
+* Create items and basic and nested item categories.
+* Set basic and custom data to each item. Flags are supported too.
+* Define the value of each item.
 
 ## Currencies
-Create custom currencies and assign them each a value for use in a multi-currency game (DnD inspired). Includes a currency calculator to easily assign values to your items.
+* Create custom currencies and assign them each a value to create a multi-currency economy (DnD inspired).
+* Quickly calculate currencies and do operations using provided methods and objects.
 
 ## Recipes
-Create crafting recipes using your items. Each "ingredient" supports extra data to make your recipes as simple or complex as you need them to be.
+* Create crafting recipes for your items. Set custom data of each recipe too.
+* Make the recipes as simple or as complex as needed, each ingredient supporting custom data.
 
 ## Quests
-Create multi-path quests (success/failure paths) with stages and objectives. Nexus Forge provides a quest manager to automatically keep track of and progress your quests.
+* Create complex quests containing stages and objectives.
+* Let the plugin keep track of (Log) which quests have been done and if they were successful.
+* Let the quest manager progress the quest automatically for you.
+* Custom events for when a quest is successful or failed. As well as branching based on the result.
 
 ## Context-Formatting Strings
-A the string-formatting stand-alone feature of the dialogues, where your text will change based on the context you give it.
+* Context-aware strings that change based on data available to it.
 
 ---
 
 # Access and Documentation
 
-All modules can be accessed via the **`NexusForge`** autoload singleton.
+All modules can be accessed via the **`NexusForge`** autoload singleton (`NFPluginGameHandler` class).
 
 The plugin is fully documented. Enabling the use of the offline documentation (**F1**) within the editor to search for technical documentation for almost all custom classes and resources provided.
 
