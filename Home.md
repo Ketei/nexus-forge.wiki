@@ -67,10 +67,18 @@ The plugin is fully documented. Enabling the use of the offline documentation (*
 ---
 
 # Update Tracker
-In here shows all the wiki pages that are up to date
+In here shows all the wiki pages that are up to date. Note that in-engine documentation IS up to date.
+
 - [x] Configuration
 - [x] 01. Dialog Tool: Discourse
-- [ ]
-- [ ]
-- [ ]
-- [ ]
+- [x] 02. Variables tool: Blackboard
+- [ ] 03. Characters tool: Persona
+- [ ] 04. Species tool: Kindred
+- [ ] 05. Skills & Traits tool: Talents
+- [ ] 06. Items & Currency tools: Depot
+- [ ] 07. Recipes tool: Blueprints
+- [ ] 08. Quest tool: Odyssey
+- [ ] 09. Argument-Formatted Strings: Phrase Maps
+- [ ] 10. Custom Stats
+- [ ] 11. Tools and Utilities
+- [ ] A. Defining Character Attributes
