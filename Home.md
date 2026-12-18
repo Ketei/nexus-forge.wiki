@@ -81,4 +81,4 @@ In here shows all the wiki pages that are up to date. Note that in-engine docume
 - [ ] 09. Argument-Formatted Strings: Phrase Maps
 - [ ] 10. Custom Stats
 - [ ] 11. Tools and Utilities
-- [ ] A. Defining Character Attributes
+- [x] A. Defining Character Attributes
