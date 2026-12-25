@@ -72,7 +72,7 @@ In here shows all the wiki pages that are up to date. Note that in-engine docume
 - [x] Configuration
 - [x] 01. Dialog Tool: Discourse
 - [x] 02. Variables tool: Blackboard
-- [ ] 03. Characters tool: Persona
+- [x] 03. Characters tool: Persona
 - [ ] 04. Species tool: Kindred
 - [ ] 05. Skills & Traits tool: Talents
 - [ ] 06. Items & Currency tools: Depot
